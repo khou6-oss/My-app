@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>تطبيقي ليعقوب 💖</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #ffb6c1, #ffc0cb);
+      text-align: center;
+      font-family: 'Arial';
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    button {
+      background-color: #ff69b4;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover {
+      background-color: #ff85c1;
+    }
+    h1 {
+      margin: 20px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <!-- العبارات -->
+  <h1 id="lovePhrase">💭في رايك شوا ڤاعدة ندير؟ نخمم فيك 🫶🏻❤️</h1>
+  
+  <!-- زر لتغيير العبارة -->
+  <button id="phraseButton" onclick="newPhrase()">💌 عبارة جديدة</button>
+
+  <!-- زر الصوت -->
+  <button onclick="playVoice()">🎤 صوتي</button>
+  <audio id="voice" src="myVoice.mp3"></audio>
+
+  <script>
+    // العبارات حسب ترتيبك + العبارة الجديدة
+    const phrases = [
+      "💭في رايك شوا ڤاعدة ندير؟ نخمم فيك 🫶🏻❤️",
+      "إذا شفتيني فصباح صباح النور ☀️ و إذا فلعشية 😔 ياك تفاهمنا تشوفني فصباح",
+      "💗💌 نحب نشوفك فرحان 💗",
+      "توحشتيني؟ انا تاني ❤️",
+      "I love u my boo 🩷🫶🏻",
+      "لوكان جيت قطة تڤولي pspspsps😔🐾"
+    ];
+
+    let index = 0;
+    const button = document.getElementById('phraseButton');
+
+    function newPhrase() {
+      const lastClicked = localStorage.getItem('lastClick');
+      const now = new Date().getTime();
+
+      if (lastClicked && now - lastClicked < 24*60*60*1000) {
+        alert("💌 يمكنك الضغط على الزر مرة واحدة فقط كل 24 ساعة!");
+        return;
+      }
+
+      index = (index + 1) % phrases.length;
+      document.getElementById('lovePhrase').innerText = phrases[index];
+      localStorage.setItem('lastClick', now);
+    }
+
+    function playVoice() {
+      document.getElementById('voice').play();
+    }
+  </script>
+</body>
+</html>
